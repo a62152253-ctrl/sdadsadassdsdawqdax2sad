@@ -1,0 +1,25 @@
+RewriteEngine On
+
+RewriteCond %{HTTP_HOST} ^www\.searchpoint\.pl$ [NC]
+RewriteRule ^(.*)$ http://searchpoint.pl/$1 [L,R=301]
+
+DirectoryIndex index.php
+
+Options -Indexes
+
+<FilesMatch "^\.env|database\.sqlite|db\.php|init_db\.php|.*\.log$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+
+RewriteRule ^dashboard/?$ mainapp/index.php [L,QSA]
+RewriteRule ^note/?$ notes/add_note.php [L,QSA]
+RewriteRule ^logout/?$ logout.php [L,QSA]
+
+Header set X-Content-Type-Options "nosniff"
+Header set X-Frame-Options "SAMEORIGIN"
+Header set X-XSS-Protection "1; mode=block"
+Header set Referrer-Policy "no-referrer-when-downgrade"

@@ -1,0 +1,15 @@
+# ignore local environment and secrets
+.env
+.env.local
+.env.production
+
+# ignore log files
+logs/
+*.log
+data/php_errors.log
+
+# ignore cache files
+cache/
+
+# ignore private user uploads
+uploads/private/

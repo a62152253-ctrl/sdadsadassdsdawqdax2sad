@@ -1,0 +1,645 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #08090d;
+    --panel: #101219;
+    --card: #151820;
+    --border: rgba(255, 255, 255, 0.09);
+
+    --text: #ffffff;
+    --muted: #8f96a5;
+
+    --accent: #7c5cff;
+    --accent-hover: #6947f5;
+
+    --danger: #ff6464;
+}
+
+body {
+    min-height: 100vh;
+
+    background: var(--background);
+    color: var(--text);
+
+    font-family:
+        Inter,
+        ui-sans-serif,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+}
+
+
+/* =========================
+   GŁÓWNY LAYOUT
+========================= */
+
+.page {
+    min-height: 100vh;
+
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+}
+
+
+/* =========================
+   LEWA STRONA
+========================= */
+
+.hero {
+    position: relative;
+
+    min-height: 100vh;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 30% 35%,
+            rgba(124, 92, 255, 0.25),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 80% 80%,
+            rgba(67, 56, 202, 0.18),
+            transparent 30%
+        ),
+        #0b0c11;
+}
+
+
+/* delikatna siatka */
+
+.hero::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        linear-gradient(
+            rgba(255,255,255,0.025) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,0.025) 1px,
+            transparent 1px
+        );
+
+    background-size: 55px 55px;
+
+    mask-image: linear-gradient(
+        to bottom,
+        black,
+        transparent
+    );
+}
+
+
+/* świecąca kula */
+
+.hero::after {
+    content: "";
+
+    position: absolute;
+
+    width: 500px;
+    height: 500px;
+
+    border-radius: 50%;
+
+    background: rgba(124, 92, 255, 0.14);
+
+    filter: blur(100px);
+
+    top: 30%;
+    left: 20%;
+
+    pointer-events: none;
+}
+
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+
+    min-height: 100vh;
+
+    padding: 50px;
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* =========================
+   LOGO
+========================= */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    font-size: 20px;
+    font-weight: 800;
+
+    letter-spacing: 3px;
+}
+
+.logo span {
+    color: var(--accent);
+
+    font-size: 25px;
+
+    filter: drop-shadow(
+        0 0 10px
+        rgba(124, 92, 255, 0.8)
+    );
+}
+
+
+/* =========================
+   HERO TEXT
+========================= */
+
+.hero-text {
+    max-width: 650px;
+
+    margin-top: auto;
+    margin-bottom: auto;
+}
+
+.small-title {
+    margin-bottom: 20px;
+
+    color: var(--accent);
+
+    font-size: 13px;
+    font-weight: 700;
+
+    letter-spacing: 3px;
+}
+
+
+.hero h1 {
+    max-width: 650px;
+
+    font-size: clamp(42px, 5vw, 76px);
+
+    line-height: 1.02;
+
+    letter-spacing: -3px;
+}
+
+.hero h1 span {
+    display: block;
+
+    background: linear-gradient(
+        90deg,
+        #ffffff,
+        #8871ff
+    );
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+
+.description {
+    max-width: 500px;
+
+    margin-top: 30px;
+
+    color: var(--muted);
+
+    font-size: 17px;
+
+    line-height: 1.7;
+}
+
+
+/* =========================
+   HERO FOOTER
+========================= */
+
+.hero-footer {
+    display: flex;
+    justify-content: space-between;
+
+    color: #555b69;
+
+    font-size: 12px;
+
+    letter-spacing: 1px;
+}
+
+
+/* =========================
+   PRAWA STRONA
+========================= */
+
+.login-section {
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 40px;
+
+    background: var(--background);
+
+    border-left: 1px solid var(--border);
+}
+
+
+.login-card {
+    width: 100%;
+    max-width: 430px;
+
+    padding: 45px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.045),
+            rgba(255,255,255,0.015)
+        );
+
+    border: 1px solid var(--border);
+
+    border-radius: 24px;
+
+    box-shadow:
+        0 30px 80px rgba(0,0,0,0.35);
+
+    backdrop-filter: blur(20px);
+
+    animation: cardAppear 0.7s ease;
+}
+
+
+@keyframes cardAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================
+   LOGIN HEADER
+========================= */
+
+.login-header {
+    margin-bottom: 35px;
+}
+
+.login-header h2 {
+    font-size: 34px;
+
+    letter-spacing: -1px;
+}
+
+.login-header p {
+    margin-top: 10px;
+
+    color: var(--muted);
+
+    font-size: 14px;
+
+    line-height: 1.6;
+}
+
+
+/* =========================
+   MOBILE LOGO
+========================= */
+
+.mobile-logo {
+    display: none;
+
+    margin-bottom: 30px;
+
+    color: white;
+
+    font-weight: 800;
+
+    letter-spacing: 3px;
+}
+
+
+/* =========================
+   FORMULARZ
+========================= */
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+
+.input-group label,
+.password-label label {
+    color: #d8dbe3;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+.input-group input {
+    width: 100%;
+
+    padding: 15px 16px;
+
+    color: white;
+
+    background: #0c0e13;
+
+    border: 1px solid var(--border);
+
+    border-radius: 10px;
+
+    outline: none;
+
+    font-size: 14px;
+
+    transition:
+        border-color 0.2s,
+        box-shadow 0.2s,
+        background 0.2s;
+}
+
+
+.input-group input::placeholder {
+    color: #555b67;
+}
+
+
+.input-group input:focus {
+    border-color: var(--accent);
+
+    background: #0f1118;
+
+    box-shadow:
+        0 0 0 4px
+        rgba(124, 92, 255, 0.1);
+}
+
+
+/* =========================
+   HASŁO
+========================= */
+
+.password-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+.password-label a {
+    color: var(--accent);
+
+    font-size: 12px;
+
+    text-decoration: none;
+}
+
+
+.password-label a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================
+   REMEMBER
+========================= */
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+
+    cursor: pointer;
+}
+
+
+.remember input {
+    width: 16px;
+    height: 16px;
+
+    accent-color: var(--accent);
+
+    cursor: pointer;
+}
+
+
+/* =========================
+   BUTTON
+========================= */
+
+button {
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 15px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: var(--accent);
+
+    color: white;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s,
+        background 0.2s,
+        box-shadow 0.2s;
+}
+
+
+button:hover {
+    background: var(--accent-hover);
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 10px 30px
+        rgba(124, 92, 255, 0.25);
+}
+
+
+button:active {
+    transform: translateY(0);
+}
+
+
+.arrow {
+    font-size: 19px;
+
+    transition: transform 0.2s;
+}
+
+
+button:hover .arrow {
+    transform: translateX(4px);
+}
+
+
+/* =========================
+   ERROR
+========================= */
+
+.error {
+    margin-bottom: 20px;
+
+    padding: 12px 14px;
+
+    color: #ffaaaa;
+
+    background: rgba(255, 80, 80, 0.08);
+
+    border: 1px solid
+        rgba(255, 80, 80, 0.2);
+
+    border-radius: 10px;
+
+    font-size: 13px;
+}
+
+
+/* =========================
+   DIVIDER
+========================= */
+
+.divider {
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+
+    margin: 30px 0;
+
+    color: #555b67;
+
+    font-size: 12px;
+}
+
+
+.divider::before,
+.divider::after {
+    content: "";
+
+    flex: 1;
+
+    height: 1px;
+
+    background: var(--border);
+}
+
+
+/* =========================
+   REGISTER
+========================= */
+
+.register {
+    color: var(--muted);
+
+    text-align: center;
+
+    font-size: 13px;
+}
+
+
+.register a {
+    color: white;
+
+    font-weight: 600;
+
+    text-decoration: none;
+}
+
+
+.register a:hover {
+    color: var(--accent);
+}
+
+
+/* =========================
+   RESPONSYWNOŚĆ
+========================= */
+
+@media (max-width: 900px) {
+
+    .page {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        display: none;
+    }
+
+    .login-section {
+        border-left: none;
+    }
+
+    .mobile-logo {
+        display: block;
+    }
+}
+
+
+@media (max-width: 500px) {
+
+    .login-section {
+        padding: 20px;
+    }
+
+    .login-card {
+        padding: 30px 22px;
+
+        border-radius: 18px;
+    }
+
+    .login-header h2 {
+        font-size: 28px;
+    }
+}

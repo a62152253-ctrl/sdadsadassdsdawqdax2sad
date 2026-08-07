@@ -1,0 +1,112 @@
+✅ CRITICAL AUTH FIXES - APPLIED
+================================================================================
+
+1. USERNAME NORMALIZATION ✅
+   File: notes/functions/AuthValidator.php
+   Change: strtolower() on all username inputs
+   Effect: 'Kamil' == 'kamil' case-insensitive login now works
+
+   File: notes/functions/AuthService.php
+   Change: LOWER(username) in SQL queries + strtolower() on $username param
+   Effect: Database queries now case-insensitive, consistent
+
+2. RECOVERY CODE FORMAT FIX ✅
+   File: notes/functions/AuthService.php line ~60-65
+   Before: for ($i = 0; $i < 6; $i++) → NOVA-XXXXXX-XXXXXX (6+6)
+   After: for ($i = 0; $i < 4; $i++) → NOVA-XXXX-XXXX (4+4)
+   Effect: Code format matches UI placeholder
+
+3. DASHBOARD REDIRECT PATHS ✅
+   File: index.php
+   Before: header('Location: mainapp/dashbord.php'); // relative
+   After: header('Location: /mainapp/dashbord.php'); // absolute
+   Locations fixed:
+   - Line ~115: POST /login redirect
+   - Line ~212: auto-redirect if logged in on /login view
+   - Line ~300: /settings redirect
+
+   Effect: 500 errors after register/login FIXED
+
+4. CSRF TOKEN ROTATION ✅
+   File: notes/functions/note_security.php
+   Added: rotate_csrf_token() function
+
+   File: notes/functions/AuthController.php
+   Added: rotate_csrf_token() calls after:
+   - Successful login
+   - Successful registration
+
+   Effect: CSRF token invalidated after state change, prevents fixation
+
+5. RECOVERY CODE SESSION PERSISTENCE ✅
+   File: notes/functions/AuthController.php line ~65
+   Added: $_SESSION['recovery_code'] = $result['recovery_code'];
+
+   File: index.php register view line ~284
+   Added: Check for $recoveryCodeToDisplay (set from session)
+
+   Effect: Recovery code persists on page and survives page refresh during current session
+
+6. RATE LIMITING ✅
+   File: notes/functions/AuthService.php
+   Added:
+   - checkRateLimit() method with 5min window, 5 attempts max
+   - Applies to login attempts (identifier = username)
+   - Applies to password reset (identifier = username)
+   - Clears on success
+
+   Effect: Brute force and CPU exhaustion attacks mitigated
+
+7. INPUT VALIDATION HARDENING ✅
+   File: notes/functions/AuthValidator.php
+   Added:
+   - Username max length: 64 chars
+   - Password max length: 255 chars
+
+   Effect: Prevents DoS via excessively large inputs
+
+================================================================================
+EXPECTED BEHAVIOR AFTER FIXES:
+================================================================================
+
+Flow 1: REGISTER → DASHBOARD
+  1. User fills register form
+  2. POST to register.php → AuthController::register()
+  3. Username normalized to lowercase
+  4. Recovery code generated as NOVA-XXXX-XXXX (4+4)
+  5. Recovery code displayed on register page + stored in session
+  6. User clicks "Przejdź do Dashboardu"
+  7. Redirects to /mainapp/dashbord.php (absolute path)
+  8. Dashboard loads successfully ✓
+
+Flow 2: LOGIN WITH CASE-INSENSITIVE USERNAME
+  1. User registers as "TestUser"
+  2. Logs out
+  3. Attempts login with "testuser" (lowercase)
+  4. Query: SELECT... WHERE LOWER(username) = 'testuser'
+  5. Match found, login succeeds ✓
+
+Flow 3: FORGOT PASSWORD
+  1. User enters username: "TestUser"
+  2. Recovery code: NOVA-ABCD-EFGH (4+4, matches placeholder)
+  3. User enters code
+  4. Rate limit checked (5 attempts in 5 mins)
+  5. password_verify() validates recovery code
+  6. Password updated, recovery_hash nullified
+  7. Success message shown ✓
+
+Flow 4: CSRF PROTECTION
+  1. GET /login → token generated
+  2. POST /login (form submit) → token validated
+  3. On login success → session_regenerate_id() + new token generated
+  4. GET /dashboard → new token set
+  5. Prevents CSRF fixation ✓
+
+================================================================================
+FILES MODIFIED:
+================================================================================
+✅ notes/functions/AuthValidator.php      - username normalization + validation
+✅ notes/functions/AuthService.php        - case-insensitive DB + rate limit + recovery code (4+4)
+✅ notes/functions/note_security.php      - rotate_csrf_token() function
+✅ notes/functions/AuthController.php     - CSRF rotation + recovery code session
+✅ index.php                              - absolute redirect paths
